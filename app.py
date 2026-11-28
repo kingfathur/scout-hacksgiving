@@ -174,8 +174,14 @@ def openrouter_brief(gateway, query, hn_results):
         return None
     base = conn["gateway_base_url"].rstrip("/")
     context = {
-        "verified_samples": SAMPLE_RESULTS,
-        "live_hacker_news": hn_results,
+        "verified_samples": [
+            {k: s.get(k) for k in ("title", "prize", "deadline", "source")}
+            for s in SAMPLE_RESULTS
+        ],
+        "live_hacker_news": [
+            {k: h.get(k) for k in ("title", "url")}
+            for h in hn_results[:5]
+        ],
     }
     prompt = (
         "Kamu Scout, personal agent pencari giveaway, bug bounty, dan hackathon. "
@@ -183,14 +189,14 @@ def openrouter_brief(gateway, query, hn_results):
         "buat brief singkat Bahasa Indonesia: (1) peluang paling relevan dan kenapa, "
         "(2) prize/deadline hanya bila ada di data, jangan mengarang, "
         "(3) langkah berikutnya yang konkret. Maksimal 180 kata.\n\n"
-        + json.dumps(context)[:4000]
+        + json.dumps(context)[:2500]
     )
     last_error = None
     for model in OPENROUTER_FREE_MODELS:
         payload = json.dumps({
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
-            "max_tokens": 2500,
+            "max_tokens": 4000,
             "temperature": 0.3,
         }).encode()
         req = urllib.request.Request(
