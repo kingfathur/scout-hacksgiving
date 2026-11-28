@@ -41,11 +41,13 @@ Sudah dikerjakan Bro 28 Nov 2026: connector di-provision via Sprites API, akses 
 
 ## Link code (wajib untuk submit)
 
-Repo git lokal sudah disiapkan di folder ini (lihat `git log`). Yang masih perlu akunmu:
+Code link publik (dibuat Bro via GitHub connector gateway, 28 Nov 2026):
+https://github.com/kingfathur/scout-hacksgiving
 
-1. Russell approve GitHub sekali lewat link yang dikirim Bro di chat (token disimpan terenkripsi oleh gateway Sprites; bisa dicabut kapan saja dari setting GitHub).
-2. Bro membuat repo publik `scout-hacksgiving` atas nama Russell dan meng-upload code dari folder ini.
-3. Link repo publik itu yang diisi sebagai code link di form submit. Sudah dicek: tidak ada `.env` / key di repo (`.gitignore` mengecualikan `.env`, `data/`, `__pycache__/`; `SUBMISSION.md` draft kerja ini tidak ikut ter-push).
+Demo link publik (Sprite): https://scout-b63ex.sprites.app
+Demo cadangan (Fly Machines): https://buoyant-hillside-5508.fly.dev
+
+Sudah dicek: tidak ada `.env` / key di repo (`.gitignore` mengecualikan `.env`, `data/`, `__pycache__/`).
 
 ## Deskripsi submission (1-2 kalimat, EN — siap copy)
 
@@ -62,7 +64,7 @@ X / Bluesky (pendek):
 LinkedIn / Reddit (sedikit panjang):
 > For Fly.io Hacksgiving I built Scout — a personal agent that runs on a Sprite and uses the managed OpenRouter Sprites connector through the gateway to summarize live Hacker News hits and verified opportunities (giveaways, bug bounties, hackathons) with prizes, deadlines, and next steps. No raw API keys ever touch the Sprite. Live demo: <LINK-DEMO> Code: <LINK-CODE> @flydotio
 
-Ganti `<LINK-DEMO>` dengan URL Sprite public (setelah live + kamu setuju public) atau link video demo. `<LINK-CODE>` dengan repo GitHub publik.
+Ganti `<LINK-DEMO>` dengan https://scout-b63ex.sprites.app dan `<LINK-CODE>` dengan https://github.com/kingfathur/scout-hacksgiving (keduanya sudah live).
 
 ## Skrip demo 60 detik (video bonus, tidak wajib tapi membantu)
 
@@ -81,7 +83,7 @@ Syarat demo yang sah: mode harus live (`live_openrouter_via_sprites_gateway`), b
 - [x] Connector OpenRouter managed connected + akses ke scout (Bro via Sprites API, 28 Nov 2026)
 - [x] Verifikasi live dari Sprite (Bro): mode `live_openrouter_via_sprites_gateway`, cost 0
 - [x] URL Sprite public (Bro, atas instruksi Russell; bisa di-revert kapan saja)
-- [ ] Repo GitHub publik + push (menunggu Russell approve GitHub sekali; Bro yang upload)
+- [x] Repo GitHub publik + upload code (Bro via GitHub connector gateway, 28 Nov 2026): https://github.com/kingfathur/scout-hacksgiving
 - [ ] Post demo tag @flydotio (Russell sendiri dari akunnya — keputusan Russell 28 Nov 2026)
 - [ ] Submit form via https://fly.io/hacksgiving/ sebelum 30 Nov 14:59 WIB (Russell sendiri; Bro siapkan teks siap copy)
 
