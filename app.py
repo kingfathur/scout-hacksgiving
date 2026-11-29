@@ -232,6 +232,31 @@ def openrouter_brief(gateway, query, hn_results):
     return {"error": last_error or "openrouter_unavailable"}
 
 
+def fallback_brief(query, hn_results):
+    """Deterministic brief from live HN hits + verified samples.
+
+    Used when the LLM connector is temporarily unavailable (e.g. the
+    OpenRouter free-tier daily rate limit). Only facts present in the
+    data are stated; nothing is invented.
+    """
+    lines = [f'Brief Scout (mode cadangan, LLM sedang rate-limit) untuk "{query}":', ""]
+    if hn_results:
+        lines.append("Sinyal live Hacker News teratas:")
+        for h in hn_results[:3]:
+            lines.append(f"- {h.get('title', '(tanpa judul)')}")
+    else:
+        lines.append("Tidak ada hasil live Hacker News untuk query ini.")
+    lines.append("")
+    lines.append("Peluang terverifikasi:")
+    for s in SAMPLE_RESULTS:
+        lines.append(
+            f"- {s.get('title')}: prize {s.get('prize')}, deadline {s.get('deadline')}. {s.get('note')}"
+        )
+    lines.append("")
+    lines.append("Langkah berikutnya: buka link peluang yang paling relevan, cek rules resminya, lalu simpan ke watchlist.")
+    return "\n".join(lines)
+
+
 class Handler(BaseHTTPRequestHandler):
     def send_json(self, obj, status=200):
         data = json.dumps(obj, indent=2).encode()
@@ -310,8 +335,9 @@ class Handler(BaseHTTPRequestHandler):
                     "openrouter_error": (brief or {}).get("error"),
                     "hn_error": hn_error,
                     "connector_plan": "Scout uses the managed OpenRouter connector via the Sprites gateway when available; Tavily can be connected later for full web search.",
+                    "answer": fallback_brief(q, hn_results),
                     "results": hn_results + SAMPLE_RESULTS,
-                    "note": "Fallback: live Hacker News hits (when reachable) plus verified samples, without an LLM brief.",
+                    "note": "Fallback: live Hacker News hits (when reachable) plus verified samples, with a deterministic brief because the LLM connector is temporarily unavailable (e.g. free-tier daily rate limit).",
                 })
         elif parsed.path == "/api/watchlist":
             if WATCHLIST.exists():
